@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zalo Tự Động">
+<meta name="theme-color" content="#0052CC">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<title>App Zalo Tự Động Đa Số - 0902652225</title>
+<style>
+  :root {
+    --primary: #0052CC;
+    --emerald: #059669;
+    --amber: #F59E0B;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-bottom: 44px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0052CC 0%, #1D4ED8 55%, #4F46E5 100%);
+    color: #fff;
+    padding: 22px 18px 26px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    box-shadow: 0 10px 26px rgba(0,82,204,0.25);
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .app-title { font-size: 24px; font-weight: 900; margin: 0; }
+  .badge {
+    background: #10B981;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .phone-card {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.32);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .phone-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FEF08A;
+    letter-spacing: 1px;
+    margin: 4px 0;
+  }
+  .owner-txt { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+  .btn-change {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: none;
+    background: #FBBF24;
+    color: #1E1B4B;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .container { max-width: 650px; margin: 0 auto; padding: 18px 14px; }
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  }
+  .card-title { font-size: 22px; font-weight: 800; margin: 0 0 12px; color: #1E293B; }
+
+  .btn-apk {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 18px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #fff;
+    font-size: 21px;
+    font-weight: 900;
+    box-shadow: 0 6px 18px rgba(5,150,105,0.3);
+    margin-bottom: 12px;
+  }
+  .step-box {
+    background: #F0FDF4;
+    border: 1.5px solid #86EFAC;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 18px;
+    color: #14532D;
+  }
+  .step-box ol { margin: 8px 0 0; padding-left: 22px; }
+  .step-box li { margin-bottom: 6px; }
+
+  label { display: block; font-weight: 700; font-size: 18px; margin: 14px 0 6px; }
+  input, textarea {
+    width: 100%;
+    font-size: 19px;
+    padding: 13px 14px;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    font-family: inherit;
+    background: #F8FAFC;
+  }
+  textarea { min-height: 105px; }
+  .btn-primary {
+    margin-top: 16px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip {
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: #E0E7FF;
+    color: #1E1B4B;
+    font-weight: 800;
+    font-size: 18px;
+    border: 2px solid #818CF8;
+    cursor: pointer;
+  }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.68);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px;
+    padding: 22px 20px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0F172A;
+    color: #FEF08A;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    display: none;
+    z-index: 2000;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-row">
+    <h1 class="app-title">📱 Zalo Tự Động Đa Số</h1>
+    <span class="badge" id="modeBadge">Sẵn sàng</span>
+  </div>
+  <div class="phone-card">
+    <div style="font-size:17px; opacity:0.92;">Số Zalo đang khai báo sử dụng:</div>
+    <div id="activePhone" class="phone-num">0902652225</div>
+    <div id="ownerLabel" class="owner-txt">Tên chính chủ: Ngân Đỗ Jenifer</div>
+    <button class="btn-change" onclick="openPhoneModal(false)">🔄 Đổi Số Điện Thoại Zalo</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2 class="card-title">🤖 Cài App Độc Lập Trên Điện Thoại Android (.APK)</h2>
+    <a id="apkDownloadBtn" class="btn-apk" href="https://github.com/dothibichngan1403-netizen/zalo-auto-reply-mobile/releases/latest/download/Zalo_TuDong_0902652225.apk">
+      📥 TẢI APP ZALO TỰ ĐỘNG (.APK)
+    </a>
+    <div id="apkStatusText" style="font-size:17px; color:#047857; font-weight:700; text-align:center; margin-bottom:12px;">
+      Đang kiểm tra bản cài đặt APK mới nhất từ GitHub...
+    </div>
+    <div class="step-box">
+      <strong>Hướng dẫn 3 bước cài trên điện thoại Android:</strong>
+      <ol>
+        <li>Bấm nút xanh <strong>TẢI APP ZALO TỰ ĐỘNG (.APK)</strong> ở trên và chọn <strong>Cài đặt (Mở)</strong>.</li>
+        <li>Mở App vừa cài → nhập số Zalo <strong>1 lần duy nhất</strong> (mặc định sẵn <code>0902652225</code>; khi đổi số khác chỉ cần bấm <strong>Đổi Số Điện Thoại</strong>).</li>
+        <li>Bấm nút <strong>"Bật Quyền Thông Báo Zalo"</strong> trong App để máy tự động trả lời sau 30 giây ngay trên điện thoại (kể cả khi tắt máy tính!).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">💬 Cấu Hình Mẫu Câu Trả Lời Của Số Này</h2>
+    <label for="ownerInput">👤 Tên hiển thị Zalo chính chủ (để bắt chuẩn Tag @ trong Nhóm):</label>
+    <input type="text" id="ownerInput" value="Ngân Đỗ Jenifer">
+
+    <label for="waitInput">⏱ Thời gian chờ tự động trả lời (giây):</label>
+    <input type="number" id="waitInput" value="30" min="5" max="600">
+
+    <label for="msg11">📩 Câu trả lời tin nhắn Cá nhân (1-1):</label>
+    <textarea id="msg11">Dạ chào anh/chị, hiện mình đang bận một chút nên chưa kịp phản hồi ngay. Anh/chị vui lòng để lại lời nhắn, khi trở lại mình sẽ phản hồi nhé!</textarea>
+
+    <label for="msgGroup">👥 Câu trả lời trong Nhóm (khi được Tag @ tên):</label>
+    <textarea id="msgGroup">Dạ chào anh/chị, hiện mình đang bận một chút nên chưa kịp phản hồi ngay. Anh/chị vui lòng để lại lời nhắn hoặc nhắn riêng với mình, khi trở lại mình sẽ phản hồi nhé!</textarea>
+
+    <button class="btn-primary" onclick="saveLocalProfile()">💾 Lưu Cấu Hình Cho Số Này</button>
+  </div>
+</div>
+
+<!-- Modal khai báo / đổi số điện thoại -->
+<div id="phoneModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 id="modalTitle" style="margin:0 0 8px; font-size:23px; color:#0052CC;">🔄 Đổi Số Điện Thoại Zalo</h2>
+    <div style="font-size:17px; color:#475569;">
+      Nhập 1 lần duy nhất là dùng luôn. Khi muốn chuyển số Zalo khác, chọn hoặc nhập lại tại đây:
+    </div>
+    <div id="historyWrap" style="margin-top:10px; display:none;">
+      <div style="font-weight:700; font-size:17px;">Các số Zalo đã lưu trên máy này:</div>
+      <div id="historyChips" class="chip-list"></div>
+    </div>
+    <label for="phoneInput">Số điện thoại Zalo (10 số):</label>
+    <input type="tel" id="phoneInput" placeholder="Ví dụ: 0902652225">
+
+    <label for="phoneOwnerInput">Tên hiển thị Zalo của số này:</label>
+    <input type="text" id="phoneOwnerInput" placeholder="Ví dụ: Ngân Đỗ Jenifer">
+
+    <button class="btn-primary" onclick="confirmPhoneChange()">✅ Lưu & Chuyển Sang Số Này</button>
+    <button id="btnCloseModal" style="margin-top:10px; width:100%; padding:13px; border-radius:14px; border:2px solid #CBD5E1; background:#fff; font-size:18px; font-weight:700; cursor:pointer;" onclick="closePhoneModal()">Đóng</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DEFAULT_PROFILES = {
+  "0902652225": {
+    phone: "0902652225",
+    owner: "Ngân Đỗ Jenifer",
+    waitSec: 30,
+    msg11: "Dạ chào anh/chị, hiện mình đang bận một chút nên chưa kịp phản hồi ngay. Anh/chị vui lòng để lại lời nhắn, khi trở lại mình sẽ phản hồi nhé!",
+    msgGroup: "Dạ chào anh/chị, hiện mình đang bận một chút nên chưa kịp phản hồi ngay. Anh/chị vui lòng để lại lời nhắn hoặc nhắn riêng với mình, khi trở lại mình sẽ phản hồi nhé!"
+  }
+};
+
+function getProfiles() {
+  try {
+    const raw = localStorage.getItem('zalo_profiles_v1');
+    return raw ? JSON.parse(raw) : Object.assign({}, DEFAULT_PROFILES);
+  } catch (e) {
+    return Object.assign({}, DEFAULT_PROFILES);
+  }
+}
+
+function saveProfiles(profiles) {
+  localStorage.setItem('zalo_profiles_v1', JSON.stringify(profiles));
+}
+
+function getCurrentPhone() {
+  return localStorage.getItem('zalo_active_phone_v1') || '0902652225';
+}
+
+function showToast(text) {
+  const el = document.getElementById('toast');
+  el.innerText = text;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+function loadActiveUI() {
+  const profiles = getProfiles();
+  const phone = getCurrentPhone();
+  const p = profiles[phone] || DEFAULT_PROFILES['0902652225'];
+
+  document.getElementById('activePhone').innerText = phone;
+  document.getElementById('ownerLabel').innerText = 'Tên chính chủ: ' + (p.owner || 'Chưa đặt tên');
+  document.getElementById('ownerInput').value = p.owner || '';
+  document.getElementById('waitInput').value = p.waitSec || 30;
+  document.getElementById('msg11').value = p.msg11 || DEFAULT_PROFILES['0902652225'].msg11;
+  document.getElementById('msgGroup').value = p.msgGroup || DEFAULT_PROFILES['0902652225'].msgGroup;
+
+  if (!localStorage.getItem('zalo_active_phone_v1')) {
+    localStorage.setItem('zalo_active_phone_v1', '0902652225');
+    saveProfiles(profiles);
+  }
+}
+
+function saveLocalProfile() {
+  const phone = getCurrentPhone();
+  const profiles = getProfiles();
+  profiles[phone] = {
+    phone: phone,
+    owner: document.getElementById('ownerInput').value.trim() || 'Chính chủ',
+    waitSec: Number(document.getElementById('waitInput').value || 30),
+    msg11: document.getElementById('msg11').value.trim(),
+    msgGroup: document.getElementById('msgGroup').value.trim()
+  };
+  saveProfiles(profiles);
+  loadActiveUI();
+  showToast('✅ Đã lưu cấu hình cho số ' + phone + '!');
+}
+
+function openPhoneModal(firstTime) {
+  const profiles = getProfiles();
+  const cur = getCurrentPhone();
+  document.getElementById('phoneInput').value = cur;
+  document.getElementById('phoneOwnerInput').value = (profiles[cur] && profiles[cur].owner) || '';
+  document.getElementById('btnCloseModal').style.display = firstTime ? 'none' : 'block';
+
+  const keys = Object.keys(profiles);
+  const wrap = document.getElementById('historyWrap');
+  const box = document.getElementById('historyChips');
+  box.innerHTML = '';
+  if (keys.length > 0) {
+    wrap.style.display = 'block';
+    keys.forEach(k => {
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.innerText = profiles[k].owner ? `${k} (${profiles[k].owner})` : k;
+      btn.onclick = () => {
+        document.getElementById('phoneInput').value = k;
+        document.getElementById('phoneOwnerInput').value = profiles[k].owner || '';
+      };
+      box.appendChild(btn);
+    });
+  } else {
+    wrap.style.display = 'none';
+  }
+  document.getElementById('phoneModal').classList.add('show');
+}
+
+function closePhoneModal() {
+  document.getElementById('phoneModal').classList.remove('show');
+}
+
+function confirmPhoneChange() {
+  const phone = document.getElementById('phoneInput').value.replace(/\D/g, '');
+  if (phone.length < 9 || phone.length > 11) {
+    alert('Vui lòng nhập số điện thoại hợp lệ (9 - 11 chữ số)!');
+    return;
+  }
+  const owner = document.getElementById('phoneOwnerInput').value.trim() || (phone === '0902652225' ? 'Ngân Đỗ Jenifer' : 'Chính chủ Zalo');
+  const profiles = getProfiles();
+  if (!profiles[phone]) {
+    profiles[phone] = {
+      phone: phone,
+      owner: owner,
+      waitSec: 30,
+      msg11: DEFAULT_PROFILES['0902652225'].msg11,
+      msgGroup: DEFAULT_PROFILES['0902652225'].msgGroup
+    };
+  } else {
+    profiles[phone].owner = owner;
+  }
+  saveProfiles(profiles);
+  localStorage.setItem('zalo_active_phone_v1', phone);
+  closePhoneModal();
+  loadActiveUI();
+  showToast('🔄 Đã chuyển sang số Zalo ' + phone + '!');
+}
+
+async function checkApkRelease() {
+  const statusEl = document.getElementById('apkStatusText');
+  const btnEl = document.getElementById('apkDownloadBtn');
+  try {
+    const res = await fetch('https://api.github.com/repos/dothibichngan1403-netizen/zalo-auto-reply-mobile/releases/latest');
+    if (res.ok) {
+      const data = await res.json();
+      const asset = (data.assets || []).find(a => a.name.endsWith('.apk'));
+      if (asset) {
+        btnEl.href = asset.browser_download_url;
+        const mb = (asset.size / (1024 * 1024)).toFixed(2);
+        statusEl.innerText = `✅ Bản APK mới nhất (${data.tag_name} • ${mb} MB) đã sẵn sàng tải về!`;
+        return;
+      }
+    }
+    statusEl.innerText = '⏳ GitHub Actions đang đóng gói file APK (khoảng 1-2 phút), vui lòng tải lại trang sau ít giây.';
+  } catch (e) {
+    statusEl.innerText = '📲 Nhấn nút trên để tải file cài đặt APK cho điện thoại Android.';
+  }
+}
+
+loadActiveUI();
+checkApkRelease();
+</script>
+</body>
+</html>
