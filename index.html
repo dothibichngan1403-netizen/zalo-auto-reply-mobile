@@ -202,17 +202,20 @@
   <div class="card">
     <h2 class="card-title">🤖 Cài App Độc Lập Trên Điện Thoại Android (.APK)</h2>
     <a id="apkDownloadBtn" class="btn-apk" href="https://github.com/dothibichngan1403-netizen/zalo-auto-reply-mobile/releases/latest/download/Zalo_TuDong_0902652225.apk">
-      📥 TẢI APP ZALO TỰ ĐỘNG (.APK)
+      📥 BƯỚC 1: TẢI & CÀI ĐẶT FILE .APK VÀO ĐIỆN THOẠI ANDROID
     </a>
+    <button onclick="openAndroidNotifSettings()" style="width:100%; padding:16px; border-radius:16px; border:none; background:#D97706; color:#fff; font-size:19px; font-weight:800; cursor:pointer; margin-bottom:12px; box-shadow:0 4px 14px rgba(217,119,6,0.28);">
+      ⚠️ BƯỚC 2: BẤM ĐỂ BẬT QUYỀN THÔNG BÁO ZALO (SAU KHI ĐÃ CÀI .APK)
+    </button>
     <div id="apkStatusText" style="font-size:17px; color:#047857; font-weight:700; text-align:center; margin-bottom:12px;">
       Đang kiểm tra bản cài đặt APK mới nhất từ GitHub...
     </div>
     <div class="step-box">
-      <strong>Hướng dẫn 3 bước cài trên điện thoại Android:</strong>
+      <strong>💡 Lưu ý quan trọng để thấy nút Bật Quyền Thông Báo:</strong>
       <ol>
-        <li>Bấm nút xanh <strong>TẢI APP ZALO TỰ ĐỘNG (.APK)</strong> ở trên và chọn <strong>Cài đặt (Mở)</strong>.</li>
-        <li>Mở App vừa cài → nhập số Zalo <strong>1 lần duy nhất</strong> (mặc định sẵn <code>0902652225</code>; khi đổi số khác chỉ cần bấm <strong>Đổi Số Điện Thoại</strong>).</li>
-        <li>Bấm nút <strong>"Bật Quyền Thông Báo Zalo"</strong> trong App để máy tự động trả lời sau 30 giây ngay trên điện thoại (kể cả khi tắt máy tính!).</li>
+        <li>Trên <strong>điện thoại Android</strong> (Samsung, Oppo, Xiaomi...), chị bấm nút xanh <strong>BƯỚC 1: TẢI & CÀI ĐẶT FILE .APK</strong> ở trên → mở file tải về → chọn <strong>Cài đặt</strong> → bấm <strong>Mở</strong>.</li>
+        <li>Khi <strong>App "Zalo Tự Động"</strong> đã cài xong và mở lên trên điện thoại, nút cam <strong>"⚠️ BẤM ĐỂ BẬT QUYỀN THÔNG BÁO ZALO"</strong> nằm ngay <strong>ô đầu tiên dưới khung số điện thoại</strong>!</li>
+        <li><em>(Nếu dùng iPhone hoặc xem trên máy tính: không cài được file .apk của Android, hệ thống trả lời tự động của chị vẫn đang chạy sẵn 24/7 trên máy tính Windows rồi ạ!)</em></li>
       </ol>
     </div>
   </div>
@@ -404,6 +407,19 @@ async function checkApkRelease() {
     statusEl.innerText = '⏳ GitHub Actions đang đóng gói file APK (khoảng 1-2 phút), vui lòng tải lại trang sau ít giây.';
   } catch (e) {
     statusEl.innerText = '📲 Nhấn nút trên để tải file cài đặt APK cho điện thoại Android.';
+  }
+}
+
+function openAndroidNotifSettings() {
+  const ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) {
+    // Mở thẳng màn hình Quyền truy cập thông báo trên Android (nếu trình duyệt hỗ trợ Intent)
+    window.location.href = 'intent:#Intent;action=android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS;end';
+    setTimeout(() => {
+      alert('👉 Chị nhớ cài đặt file Zalo_TuDong_0902652225.apk (nút xanh Bước 1) trước, sau đó mở App "Zalo Tự Động" vừa cài trên màn hình chính điện thoại sẽ thấy nút cam Bật Quyền Thông Báo ngay đầu trang nhé!\n\n(Hoặc vào Cài đặt điện thoại -> Ứng dụng -> Truy cập đặc biệt -> Quyền truy cập thông báo -> Bật "Zalo Tự Động").');
+    }, 800);
+  } else {
+    alert('💡 Chị đang xem trang Web trên Máy tính hoặc iPhone!\n\nNút "Bật Quyền Thông Báo Zalo" chỉ xuất hiện BÊN TRONG ứng dụng Android sau khi chị mở trang này trên điện thoại Android -> bấm nút xanh BƯỚC 1 tải file .APK -> Cài đặt -> Mở App "Zalo Tự Động" lên ạ!');
   }
 }
 
