@@ -200,22 +200,19 @@
 
 <div class="container">
   <div class="card">
-    <h2 class="card-title">🤖 Cài App Độc Lập Trên Điện Thoại Android (.APK)</h2>
-    <a id="apkDownloadBtn" class="btn-apk" href="https://github.com/dothibichngan1403-netizen/zalo-auto-reply-mobile/releases/latest/download/Zalo_TuDong_0902652225.apk">
-      📥 BƯỚC 1: TẢI & CÀI ĐẶT FILE .APK VÀO ĐIỆN THOẠI ANDROID
+    <h2 class="card-title">🤖 Cài App Độc Lập Trên Điện Thoại Android (.APK v2.0)</h2>
+    <a id="apkDownloadBtn" class="btn-apk" href="./ZaloTuDong_DocLap_0902652225.apk" download="ZaloTuDong_DocLap_0902652225.apk">
+      📥 TẢI & CÀI ĐẶT: ZaloTuDong_DocLap_0902652225.apk
     </a>
-    <button onclick="openAndroidNotifSettings()" style="width:100%; padding:16px; border-radius:16px; border:none; background:#D97706; color:#fff; font-size:19px; font-weight:800; cursor:pointer; margin-bottom:12px; box-shadow:0 4px 14px rgba(217,119,6,0.28);">
-      ⚠️ BƯỚC 2: BẤM ĐỂ BẬT QUYỀN THÔNG BÁO ZALO (SAU KHI ĐÃ CÀI .APK)
-    </button>
     <div id="apkStatusText" style="font-size:17px; color:#047857; font-weight:700; text-align:center; margin-bottom:12px;">
-      Đang kiểm tra bản cài đặt APK mới nhất từ GitHub...
+      ✅ Bản APK Độc Lập v2.0.0 (có nút TẮT / MỞ to rõ & chờ 45s trong Group) đã sẵn sàng tải ngay!
     </div>
     <div class="step-box">
-      <strong>💡 Lưu ý quan trọng để thấy nút Bật Quyền Thông Báo:</strong>
+      <strong>💡 Hướng dẫn 3 bước dùng App Android Độc Lập (không cần bật máy tính):</strong>
       <ol>
-        <li>Trên <strong>điện thoại Android</strong> (Samsung, Oppo, Xiaomi...), chị bấm nút xanh <strong>BƯỚC 1: TẢI & CÀI ĐẶT FILE .APK</strong> ở trên → mở file tải về → chọn <strong>Cài đặt</strong> → bấm <strong>Mở</strong>.</li>
-        <li>Khi <strong>App "Zalo Tự Động"</strong> đã cài xong và mở lên trên điện thoại, nút cam <strong>"⚠️ BẤM ĐỂ BẬT QUYỀN THÔNG BÁO ZALO"</strong> nằm ngay <strong>ô đầu tiên dưới khung số điện thoại</strong>!</li>
-        <li><em>(Nếu dùng iPhone hoặc xem trên máy tính: không cài được file .apk của Android, hệ thống trả lời tự động của chị vẫn đang chạy sẵn 24/7 trên máy tính Windows rồi ạ!)</em></li>
+        <li>Trên <strong>điện thoại Android</strong>, chị bấm nút xanh <strong>TẢI & CÀI ĐẶT: ZaloTuDong_DocLap_0902652225.apk</strong> ở trên → mở file vừa tải → chọn <strong>Cài đặt</strong> → bấm <strong>Mở</strong>.</li>
+        <li>Ngay trên màn hình chính của App có <strong>Nút TẮT / MỞ TRẢ LỜI TỰ ĐỘNG</strong> to rõ ở đầu trang và <strong>2 nút cấp quyền 1 chạm</strong> (Đọc thông báo Zalo & Chạy ngầm 24/7 không giới hạn pin).</li>
+        <li>Trong Nhóm Zalo: App chỉ trả lời khi có người gõ <strong>@tag đích danh tên chị</strong> và chờ <strong>45 giây</strong> (nếu chị tự mở Zalo xem/trả lời trên điện thoại thì App tự hủy gửi để không làm phiền nhóm).</li>
       </ol>
     </div>
   </div>
@@ -392,21 +389,9 @@ function confirmPhoneChange() {
 async function checkApkRelease() {
   const statusEl = document.getElementById('apkStatusText');
   const btnEl = document.getElementById('apkDownloadBtn');
-  try {
-    const res = await fetch('https://api.github.com/repos/dothibichngan1403-netizen/zalo-auto-reply-mobile/releases/latest');
-    if (res.ok) {
-      const data = await res.json();
-      const asset = (data.assets || []).find(a => a.name.endsWith('.apk'));
-      if (asset) {
-        btnEl.href = asset.browser_download_url;
-        const mb = (asset.size / (1024 * 1024)).toFixed(2);
-        statusEl.innerText = `✅ Bản APK mới nhất (${data.tag_name} • ${mb} MB) đã sẵn sàng tải về!`;
-        return;
-      }
-    }
-    statusEl.innerText = '⏳ GitHub Actions đang đóng gói file APK (khoảng 1-2 phút), vui lòng tải lại trang sau ít giây.';
-  } catch (e) {
-    statusEl.innerText = '📲 Nhấn nút trên để tải file cài đặt APK cho điện thoại Android.';
+  btnEl.href = './ZaloTuDong_DocLap_0902652225.apk';
+  if (statusEl) {
+    statusEl.innerText = '✅ Bản APK Độc Lập v2.0.0 (có nút TẮT / MỞ to rõ & chờ 45s trong Group) đã sẵn sàng tải ngay!';
   }
 }
 
