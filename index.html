@@ -205,14 +205,14 @@
       📥 TẢI & CÀI ĐẶT: ZaloTuDong_DocLap_0902652225.apk
     </a>
     <div id="apkStatusText" style="font-size:17px; color:#047857; font-weight:700; text-align:center; margin-bottom:12px;">
-      ✅ Bản APK Độc Lập v2.0.0 (có nút TẮT / MỞ to rõ & chờ 45s trong Group) đã sẵn sàng tải ngay!
+      ✅ Bản APK Độc Lập v2.1.0 (có nút TẮT / MỞ to rõ & tự trả lời sau 10 phút không phản hồi) đã sẵn sàng tải ngay!
     </div>
     <div class="step-box">
       <strong>💡 Hướng dẫn 3 bước dùng App Android Độc Lập (không cần bật máy tính):</strong>
       <ol>
         <li>Trên <strong>điện thoại Android</strong>, chị bấm nút xanh <strong>TẢI & CÀI ĐẶT: ZaloTuDong_DocLap_0902652225.apk</strong> ở trên → mở file vừa tải → chọn <strong>Cài đặt</strong> → bấm <strong>Mở</strong>.</li>
         <li>Ngay trên màn hình chính của App có <strong>Nút TẮT / MỞ TRẢ LỜI TỰ ĐỘNG</strong> to rõ ở đầu trang và <strong>2 nút cấp quyền 1 chạm</strong> (Đọc thông báo Zalo & Chạy ngầm 24/7 không giới hạn pin).</li>
-        <li>Trong Nhóm Zalo: App chỉ trả lời khi có người gõ <strong>@tag đích danh tên chị</strong> và chờ <strong>45 giây</strong> (nếu chị tự mở Zalo xem/trả lời trên điện thoại thì App tự hủy gửi để không làm phiền nhóm).</li>
+        <li>Khi có tin nhắn 1-1 hoặc Nhóm được <strong>@tag đích danh tên chị</strong>, App sẽ chờ <strong>10 phút (600 giây)</strong>; nếu chị tự mở Zalo xem/trả lời kịp thì App tự hủy gửi để không làm phiền.</li>
       </ol>
     </div>
   </div>
@@ -222,8 +222,8 @@
     <label for="ownerInput">👤 Tên hiển thị Zalo chính chủ (để bắt chuẩn Tag @ trong Nhóm):</label>
     <input type="text" id="ownerInput" value="Ngân Đỗ Jenifer">
 
-    <label for="waitInput">⏱ Thời gian chờ tự động trả lời (giây):</label>
-    <input type="number" id="waitInput" value="30" min="5" max="600">
+    <label for="waitInput">⏱ Thời gian chờ tự động trả lời (giây, mặc định 600 = 10 phút):</label>
+    <input type="number" id="waitInput" value="600" min="5" max="3600">
 
     <label for="msg11">📩 Câu trả lời tin nhắn Cá nhân (1-1):</label>
     <textarea id="msg11">Dạ chào anh/chị, hiện mình đang bận một chút nên chưa kịp phản hồi ngay. Anh/chị vui lòng để lại lời nhắn, khi trở lại mình sẽ phản hồi nhé!</textarea>
@@ -264,7 +264,7 @@ const DEFAULT_PROFILES = {
   "0902652225": {
     phone: "0902652225",
     owner: "Ngân Đỗ Jenifer",
-    waitSec: 30,
+    waitSec: 600,
     msg11: "Dạ chào anh/chị, hiện mình đang bận một chút nên chưa kịp phản hồi ngay. Anh/chị vui lòng để lại lời nhắn, khi trở lại mình sẽ phản hồi nhé!",
     msgGroup: "Dạ chào anh/chị, hiện mình đang bận một chút nên chưa kịp phản hồi ngay. Anh/chị vui lòng để lại lời nhắn hoặc nhắn riêng với mình, khi trở lại mình sẽ phản hồi nhé!"
   }
@@ -302,7 +302,7 @@ function loadActiveUI() {
   document.getElementById('activePhone').innerText = phone;
   document.getElementById('ownerLabel').innerText = 'Tên chính chủ: ' + (p.owner || 'Chưa đặt tên');
   document.getElementById('ownerInput').value = p.owner || '';
-  document.getElementById('waitInput').value = p.waitSec || 30;
+  document.getElementById('waitInput').value = p.waitSec || 600;
   document.getElementById('msg11').value = p.msg11 || DEFAULT_PROFILES['0902652225'].msg11;
   document.getElementById('msgGroup').value = p.msgGroup || DEFAULT_PROFILES['0902652225'].msgGroup;
 
@@ -318,7 +318,7 @@ function saveLocalProfile() {
   profiles[phone] = {
     phone: phone,
     owner: document.getElementById('ownerInput').value.trim() || 'Chính chủ',
-    waitSec: Number(document.getElementById('waitInput').value || 30),
+    waitSec: Number(document.getElementById('waitInput').value || 600),
     msg11: document.getElementById('msg11').value.trim(),
     msgGroup: document.getElementById('msgGroup').value.trim()
   };
@@ -372,7 +372,7 @@ function confirmPhoneChange() {
     profiles[phone] = {
       phone: phone,
       owner: owner,
-      waitSec: 30,
+      waitSec: 600,
       msg11: DEFAULT_PROFILES['0902652225'].msg11,
       msgGroup: DEFAULT_PROFILES['0902652225'].msgGroup
     };
@@ -391,7 +391,7 @@ async function checkApkRelease() {
   const btnEl = document.getElementById('apkDownloadBtn');
   btnEl.href = './ZaloTuDong_DocLap_0902652225.apk';
   if (statusEl) {
-    statusEl.innerText = '✅ Bản APK Độc Lập v2.0.0 (có nút TẮT / MỞ to rõ & chờ 45s trong Group) đã sẵn sàng tải ngay!';
+    statusEl.innerText = '✅ Bản APK Độc Lập v2.1.0 (có nút TẮT / MỞ to rõ & tự trả lời sau 10 phút không phản hồi) đã sẵn sàng tải ngay!';
   }
 }
 
